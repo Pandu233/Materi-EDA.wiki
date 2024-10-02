@@ -64,10 +64,50 @@ contoh :
 
 `outliers`
 
-`df[(df['Kolom'] >= batas_bawah) & (df['Kolom'] <= batas_atas)]`Menghapus outliers
+`df[(df['Kolom'] >= batas_bawah) & (df['Kolom'] <= batas_atas)]` Menghapus outliers
 ## 3. Visualisasi Data Awal 
-## 4. Statistik Deskriptif 
-## 5. Pemeriksaan Korelasi 
-## 6. Pemeriksaan outliers 
-## 7. Feature Engineering
-## 8. Insight dan Interpretasi
+### Distribusi Variabel Numerik 
+`df['Kolom'].hist(bins=20)`
+`plt.title('judul')`
+
+`plt.xlabel('label')`
+
+`plt.ylabel('Frekuensi')`
+
+`plt.show()`
+
+`df.boxplot(column='kolom')`
+
+`plt.title('judul')`
+
+`plt.ylabel('label')`
+
+`plt.show()`
+### Distribusi Variabel Kategorikal 
+`df['kolom'].value_counts().plot(kind='bar')`
+
+`plt.title('judul')`
+
+`plt.xlabel('label')`
+
+`plt.ylabel('Frekuensi')`
+
+`plt.show()``
+
+`sns.countplot(x='income', data=df)`
+
+`plt.title('Jumlah Data Berdasarkan Income')`
+
+`plt.show()`
+### Korelasi Antar Variabel Numerik
+`correlation = df.corr()``
+
+``sns.heatmap(correlation, annot=True, cmap='kolom')``
+
+``plt.title('judul')``
+
+``plt.show()``
+
+## 4. Pemeriksaan Korelasi 
+## 5. Feature Engineering
+## 6. Insight dan Interpretasi
