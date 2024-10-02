@@ -27,19 +27,21 @@ seperti contoh:
 ## 2. Pembersihan Data 
 Menangani data yang hilang (missing values), duplikasi, atau data yang tidak sesuai (outliers) dengan menggunakan teknik seperti imputasi, penghapusan data yang rusak, dan sebagainya.
 contoh : 
-### Mengecek missing value 
-`df.isnull().sum()`  
-### Menangani missing value
-1. `df['kolom'].fillna(df['kolom'].mean(), inplace=True)` Mengisi missing value pada kolom dengan rata-rata (mean)
-2. `df['kolom'].fillna(df['kolom'].mode()[0], inplace=True)` Mengisi missing value pada kolom 'kolom' dengan modus
-3. `df['kolom'].fillna(df['kolom'].median(), inplace=True)` Mengisi missing value pada kolom 'kolom' dengan median
+### Mengecek missing value & Menangani missing value
+`df.isnull().sum()`  Mengecek missing value
+
+`df['kolom'].fillna(df['kolom'].mean(), inplace=True)` Mengisi missing value pada kolom dengan rata-rata (mean)
+
+`df['kolom'].fillna(df['kolom'].mode()[0], inplace=True)` Mengisi missing value pada kolom 'kolom' dengan modus
+
+`df['kolom'].fillna(df['kolom'].median(), inplace=True)` Mengisi missing value pada kolom 'kolom' dengan median
 ### Mengecek Duplikasi & Menghapus Duplikasi
 `df.duplicated().sum()`Mengecek Duplikasi
 
 `df.drop_duplicates()` Menghapus Duplikasi
 ### Mengubah Tipe Data 
 `astype()`
-### Mendeteksi Outliers
+### Mendeteksi Outliers & menghapus outlier
 `Q1 = data['age'].quantile(0.25)`
 
 `Q3 = data['age'].quantile(0.75)`
@@ -56,15 +58,13 @@ contoh :
 
 `print(outliers)`
 
-### Menampilkan data outliers
-
 `outliers = data[(data['age'] < batas_bawah) | (data['age'] > batas_atas)]`
 
 `print("Outliers pada kolom 'age':")`
 
 `outliers`
-### Menghapus outliers
-`df[(df['Kolom'] >= batas_bawah) & (df['Kolom'] <= batas_atas)]`
+
+`df[(df['Kolom'] >= batas_bawah) & (df['Kolom'] <= batas_atas)]` Menghapus outliers
 ## 3. Visualisasi Data Awal 
 ## 4. Statistik Deskriptif 
 ## 5. Pemeriksaan Korelasi 
