@@ -64,7 +64,7 @@ contoh :
 
 `outliers`
 
-`df[(df['Kolom'] >= batas_bawah) & (df['Kolom'] <= batas_atas)]` Menghapus outliers
+`df[(df['Kolom'] >= batas_bawah) & (df['Kolom'] <= batas_atas)]`Menghapus outliers
 ## 3. Visualisasi Data Awal 
 ## 4. Statistik Deskriptif 
 ## 5. Pemeriksaan Korelasi 
