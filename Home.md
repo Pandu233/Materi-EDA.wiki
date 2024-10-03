@@ -116,7 +116,9 @@ code normalisasi data
 
 `scaler = MinMaxScaler()`
 
-`df_normalized = pd.DataFrame(scaler.fit_transform(df), columns=df.columns)`
+`df_normalized =pd.DataFrame(scaler.fit_transform(df[['kolom', 'kolom']]), columns=['kolom', 'kolom'])`
+
+ganti 'kolom' dengan kolom yang di normalisasi 
 
 `print(df_normalized)`
 
