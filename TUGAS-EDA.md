@@ -19,7 +19,7 @@ selanjutnya mencari informasi data menggunakan:
 melakukan pencarian outliers karena outliers dapat memengaruhi hasil analisis, model prediksi, dan interpretasi data menggunakan :
 
 ### Mendeteksi outliers 
-       menggunakan IQR pada kolom 'age'
+       # menggunakan IQR pada kolom 'age'
        Q1 = df['age'].quantile(0.25)  # Kuartil pertama
        Q3 = df['age'].quantile(0.75)  # Kuartil ketiga``]]
        IQR = Q3 - Q1  # Menghitung IQR
