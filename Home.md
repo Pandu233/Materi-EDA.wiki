@@ -120,9 +120,9 @@ contoh normalisasi data
 
 `scaler = MinMaxScaler()`
 
-`df2_normalized = pd.DataFrame(scaler.fit_transform(df2), columns=df2.columns)`
+`df_normalized = pd.DataFrame(scaler.fit_transform(df), columns=df.columns)`
 
-`print(df2_normalized)`
+`print(df_normalized)`
 
 contoh standarisasi 
 
@@ -132,15 +132,15 @@ contoh standarisasi
 
 ``# Ganti 'A', 'B', 'C' dengan nama kolom yang ingin distandarisasi``
 
-``df2_standardized = pd.DataFrame(scaler.fit_transform(df2), columns=df2.columns)``
+``df_standardized = pd.DataFrame(scaler.fit_transform(df[['kolom', 'kolom']]), columns=['kolom', 'kolom'])``
 
 ``print("Data Asli:")``
 
-``print(df2)``
+``print(df)``
 
 ``print("\nData Setelah Distandarisasi (Z-score):")``
 
-``print(df2_standardized)``
+``print(df_standardized)``
 ## 6. Insight dan Interpretasi
 Insight dan interpretasi dalam konteks analisis data menjelaskan temuan kunci yang diperoleh dari data, serta memberikan pemahaman yang lebih mendalam mengenai pola, tren, dan hubungan yang ada. Berikut adalah beberapa poin penting yang bisa dijelaskan:
 
