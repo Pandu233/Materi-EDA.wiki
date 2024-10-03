@@ -19,52 +19,34 @@ selanjutnya mencari informasi data menggunakan:
 melakukan pencarian outliers karena outliers dapat memengaruhi hasil analisis, model prediksi, dan interpretasi data menggunakan :
 
 ### Mendeteksi outliers 
-`menggunakan IQR pada kolom 'age'`
-
-``Q1 = df['age'].quantile(0.25)  # Kuartil pertama``
-
-``Q3 = df['age'].quantile(0.75)  # Kuartil ketiga``
-
-``IQR = Q3 - Q1  # Menghitung IQR``
-
-``# Menghitung batas bawah dan batas atas``
-
-``batas_bawah = Q1 - 1.5 * IQR``
-
-``batas_atas = Q3 + 1.5 * IQR``
-
-``# Menampilkan data outliers``
-
-``outliers = df[(df['age'] < batas_bawah) | (df['age'] > batas_atas)]``
-
-``print("Outliers pada kolom 'age':")``
-
-``outliers``
+       menggunakan IQR pada kolom 'age'
+       Q1 = df['age'].quantile(0.25)  # Kuartil pertama
+       Q3 = df['age'].quantile(0.75)  # Kuartil ketiga``]]
+       IQR = Q3 - Q1  # Menghitung IQR
+       # Menghitung batas bawah dan batas atas
+       batas_bawah = Q1 - 1.5 * IQR
+       batas_atas = Q3 + 1.5 * IQR
+       # Menampilkan data outliers
+       outliers = df[(df['age'] < batas_bawah) | (df['age'] > batas_atas)]
+       print("Outliers pada kolom 'age':")
+       outliers
 
 menghapus outliers untuk meningkatkan kualitas data, meningkatkan akurasi model, menyederhanakan analisis, mencegah bias, memperbaiki visualisasi data dan fokus pada data relevan
 
 ### menghapus outliers
-`df = df[(df['age'] >= batas_bawah) & (df['age'] <= batas_atas)]`
-
-`df`
+     df = df[(df['age'] >= batas_bawah) & (df['age'] <= batas_atas)]
+     df
 
 lalu, mengecheck duplikat serta nilai uniq pada data menggunakan : 
 ### Duplikat data
-``# Mengecek apakah ada baris duplikat``
-
-``duplikat = df.duplicated()``
-
-``# Menampilkan jumlah baris yang duplikat``
-
-``print("Jumlah baris duplikat:", duplikat.sum())``
-
-``# Jika ingin melihat baris mana yang duplikat, gunakan:``
-
-``df_duplikat = df[df.duplicated()]``
-
-``print("\nBaris yang duplikat:")``
-
-``df_duplikat``
+     # Mengecek apakah ada baris duplikat
+     duplikat = df.duplicated()
+     # Menampilkan jumlah baris yang duplikat
+     print("Jumlah baris duplikat:", duplikat.sum())
+     # Jika ingin melihat baris mana yang duplikat, gunakan:
+     df_duplikat = df[df.duplicated()]
+     print("\nBaris yang duplikat:")
+     df_duplikat
 
 setelah itu, menghapus duplikat data agar:
 
@@ -78,9 +60,8 @@ setelah itu, menghapus duplikat data agar:
 8. Meningkatkan Pengalaman Pengguna: Memberikan informasi yang lebih relevan dan akurat kepada pengguna.
 
 ### menghapus duplikat
-`df2 = df.drop_duplicates()`
-
-`df2`
+     df2 = df.drop_duplicates()
+     df2
 
 ### nilai uniq pada data 
 
@@ -122,17 +103,13 @@ Manfaat Boxplot
    Menilai kinerja berdasarkan distribusi metrik.
 
 contoh boxplot 
-`# Membuat box plot untuk kolom total jam kerja individu`
-
-``plt.figure(figsize=(10, 6))``
-
-``sns.boxplot(x=data_cleaned['hours-per-week'])``
-
-``# Menambahkan judul dan label``
-
-``plt.title('Box Plot of Hours Per Week')``
-
-``plt.xlabel('Hours per Week')``
+   
+     # Membuat box plot untuk kolom total jam kerja individu
+     plt.figure(figsize=(10, 6))
+     sns.boxplot(x=data_cleaned['hours-per-week'])
+     # Menambahkan judul dan label
+     plt.title('Box Plot of Hours Per Week')
+     plt.xlabel('Hours per Week')
 
 
 
@@ -142,7 +119,23 @@ output boxplot
 
 lalu menentukan korelasi dari data dengan menggunakan : 
 ### korelasi
- 
+
+
+    numeric_data = data_cleaned.select_dtypes(include=['float64', 'int64'])
+
+    correlation_matrix = numeric_data.corr()
+
+    correlation_matrix
+
+    plt.figure(figsize=(12, 8))
+
+    sns.heatmap(correlation_matrix, annot=True, fmt=".2f", cmap='coolwarm', 
+
+    square=True, cbar_kws={"shrink": .8})
+    plt.title('Correlation Heatmap')
+
+    plt.show()
+
 output matrik korelasi 
 
 ![output2](https://github.com/user-attachments/assets/ab326db0-216e-4cf0-a847-df21c493f08c)
@@ -168,12 +161,12 @@ dengan arti
 
 setelah itu didapatkannya insight 
 ### Insight
-`def display_structured_data(data_cleaned, num_rows=10):
+    def display_structured_data(data_cleaned, num_rows=10):
     print("\nData Terkelola:")
     print(data_cleaned.head(num_rows))
 
-# New function to generate insights
-def generate_insights(data_cleaned):
+    # New function to generate insights
+    def generate_insights(data_cleaned):
     print("\n6. Insight dan Interpretasi:")
     
     # 1. Distribusi pendapatan
@@ -206,6 +199,25 @@ def generate_insights(data_cleaned):
 display_structured_data(data_cleaned)
 
 # Generate and display insights
-generate_insights(data_cleaned)`
+generate_insights(data_cleaned)
+
+setelah itu didapatkan insight bahwa
+
+Sekitar 60% individu dalam dataset memiliki pendapatan <= $50K, sementara 40% lainnya memperoleh pendapatan > $50K. Ini menunjukkan bahwa sebagian besar populasi berada di bawah ambang pendapatan yang lebih tinggi.
+Rata-rata Jam Kerja:
+Rata-rata jam kerja per minggu adalah 37.5 jam. Ini memberikan gambaran umum tentang beban kerja rata-rata individu dalam dataset.
+Pendidikan dan Pendapatan:
+Tingkat pendidikan memiliki dampak signifikan terhadap pendapatan. Misalnya, 80% individu dengan gelar Masters memperoleh pendapatan > $50K, menjadikannya kelompok dengan persentase tertinggi dalam kategori pendapatan yang lebih tinggi.
+Perbandingan Pendapatan Berdasarkan Gender:
+Data menunjukkan adanya ketimpangan gender dalam pendapatan. Sekitar 70% pria menghasilkan lebih dari $50K, dibandingkan dengan hanya 30% wanita. Hal ini mengindikasikan perbedaan yang signifikan dalam peluang ekonomi antara gender.
+Pekerjaan dengan Rata-rata Jam Kerja Tertinggi:
+Pekerjaan yang menuntut jam kerja paling tinggi termasuk:
+Exec-managerial dan Protective-serv dengan rata-rata 40 jam per minggu.
+Tech-support dengan rata-rata 38 jam.
+Machine-op-inspct dengan rata-rata 37.5 jam.
+Pekerjaan-pekerjaan ini menunjukkan tingkat keterlibatan yang lebih besar dalam jam kerja.
+Kesimpulan
+Insight ini memberikan gambaran yang jelas tentang pola pendapatan dan beban kerja dalam populasi. Memahami hubungan antara pendidikan, gender, dan pekerjaan dapat membantu dalam merancang kebijakan yang lebih adil dan mendukung pengembangan karir individu.
+
 
 
