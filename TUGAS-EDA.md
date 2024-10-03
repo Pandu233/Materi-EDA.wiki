@@ -134,8 +134,78 @@ contoh boxplot
 
 ``plt.xlabel('Hours per Week')``
 
-``# Menampilkan plot``
 
-``plt.show()``
+
+output boxplot
+
+![output1](https://github.com/user-attachments/assets/c3b7eefc-3112-4ef9-a074-5416d7b1a091)
+
+lalu menentukan korelasi dari data dengan menggunakan : 
+### korelasi
+ 
+output matrik korelasi 
+
+![output2](https://github.com/user-attachments/assets/ab326db0-216e-4cf0-a847-df21c493f08c)
+
+dengan arti 
+
+1. Warna dan Nilai:
+   - Merah: korelasi positif
+   - Biru: korelasi negatif
+   - Semakin gelap warna, semakin kuat korelasi
+   - Nilai dari -1 (korelasi negatif sempurna) hingga 1 (korelasi positif sempurna)
+
+2. Interpretasi Singkat:
+   - Diagonal utama selalu 1.00 (korelasi variabel dengan dirinya sendiri)
+   - Sebagian besar korelasi lemah (nilai mendekati 0)
+   - Korelasi terkuat: educational-num dan hours-per-week (0.14)
+   - Usia (age) sedikit berkorelasi positif dengan jam kerja (hours-per-week) (0.09)
+
+3. Kesimpulan:
+   - Tidak ada korelasi kuat antar variabel
+   - Pendidikan sedikit mempengaruhi jam kerja dan capital gain
+   - Hubungan antar variabel umumnya lemah
+
+setelah itu didapatkannya insight 
+### Insight
+`def display_structured_data(data_cleaned, num_rows=10):
+    print("\nData Terkelola:")
+    print(data_cleaned.head(num_rows))
+
+# New function to generate insights
+def generate_insights(data_cleaned):
+    print("\n6. Insight dan Interpretasi:")
+    
+    # 1. Distribusi pendapatan
+    income_dist = data_cleaned['income'].value_counts(normalize=True) * 100
+    print(f"\n1. Distribusi Pendapatan:")
+    print(f"   - {income_dist['<=50K']:.2f}% pendapatan <= $50K")
+    print(f"   - {income_dist['>50K']:.2f}% pendapatan > $50K")
+    
+    # 2. Rata-rata jam kerja per minggu
+    avg_hours = data_cleaned['hours-per-week'].mean()
+    print(f"\n2. Rata-rata jam kerja per minggu: {avg_hours:.2f} jam")
+    
+    # 3. Pendidikan dan pendapatan
+    edu_income = data_cleaned.groupby('education')['income'].value_counts(normalize=True).unstack()
+    edu_income = edu_income['>50K'].sort_values(ascending=False)
+    print("\n3. Tingkat pendidikan dengan persentase tertinggi pendapatan >$50K:")
+    print(edu_income.head().to_string())
+    
+    # 4. Gender dan pendapatan
+    gender_income = data_cleaned.groupby('gender')['income'].value_counts(normalize=True).unstack()
+    print("\n4. Perbandingan pendapatan berdasarkan gender:")
+    print(gender_income.to_string())
+    
+    # 5. Pekerjaan dengan rata-rata jam kerja tertinggi
+    occupation_hours = data_cleaned.groupby('occupation')['hours-per-week'].mean().sort_values(ascending=False)
+    print("\n5. Pekerjaan dengan rata-rata jam kerja tertinggi:")
+    print(occupation_hours.head().to_string())
+
+# Display the structured data
+display_structured_data(data_cleaned)
+
+# Generate and display insights
+generate_insights(data_cleaned)`
 
 
