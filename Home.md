@@ -110,11 +110,9 @@ contoh :
 
 ## 5. Feature Engineering
 terdapat beberapa proses seperti : 
-1. Pengisian Nilai Hilang (Missing Value Imputation)
-2. Normalisasi dan Standarisasi
-di feature engineer ini ada beberapa proses sebagai contoh menornalisasikan data
-Min-Max Scaling: Mengubah nilai dalam dataset agar berada dalam rentang [0, 1].
-Data yang dinormalisasi membantu dalam meningkatkan performa algoritma pembelajaran mesin.
+1. Normalisasi data 
+
+code normalisasi data
 
 contoh normalisasi data
 
@@ -123,6 +121,12 @@ contoh normalisasi data
 `df_normalized = pd.DataFrame(scaler.fit_transform(df), columns=df.columns)`
 
 `print(df_normalized)`
+
+
+2. Normalisasi dan Standarisasi
+di feature engineer ini ada beberapa proses sebagai contoh menornalisasikan data
+Min-Max Scaling: Mengubah nilai dalam dataset agar berada dalam rentang [0, 1].
+Data yang dinormalisasi membantu dalam meningkatkan performa algoritma pembelajaran mesin.
 
 contoh standarisasi 
 
