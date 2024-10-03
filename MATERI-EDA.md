@@ -42,71 +42,43 @@ contoh :
 ### Mengubah Tipe Data 
 `astype()`
 ### Mendeteksi Outliers & menghapus outlier
-`Q1 = data['age'].quantile(0.25)`
-
-`Q3 = data['age'].quantile(0.75)`
-
-`IQR = Q3 - Q1`
-
-`batas_bawah = Q1 - 1.5 * IQR`
-
-`batas_atas = Q3 + 1.5 * IQR`
-
-`outliers = df[(df['age'] < batas_bawah) | (df['age'] > batas_atas)]`
-
-`print("Outliers pada kolom 'age':")`
-
-`print(outliers)`
-
-`outliers = data[(data['age'] < batas_bawah) | (data['age'] > batas_atas)]`
-
-`print("Outliers pada kolom 'age':")`
-
-`outliers`
-
+      Q1 = data['age'].quantile(0.25)
+      Q3 = data['age'].quantile(0.75)
+      IQR = Q3 - Q1
+      batas_bawah = Q1 - 1.5 * IQR
+      batas_atas = Q3 + 1.5 * IQR
+      outliers = df[(df['age'] < batas_bawah) | (df['age'] > batas_atas)]
+      print("Outliers pada kolom 'age':")
+      print(outliers)
+      outliers = data[(data['age'] < batas_bawah) | (data['age'] > batas_atas)]
+      print("Outliers pada kolom 'age':")
+      outliers
 `df[(df['Kolom'] >= batas_bawah) & (df['Kolom'] <= batas_atas)]` Menghapus outliers
 ## 3. Visualisasi Data Awal 
 ### Distribusi Variabel Numerik 
-`df['Kolom'].hist(bins=20)`
-`plt.title('judul')`
-
-`plt.xlabel('label')`
-
-`plt.ylabel('Frekuensi')`
-
-`plt.show()`
-
-`df.boxplot(column='kolom')`
-
-`plt.title('judul')`
-
-`plt.ylabel('label')`
-
-`plt.show()`
+       df['Kolom'].hist(bins=20)
+       plt.title('judul')
+       plt.xlabel('label')
+       plt.ylabel('Frekuensi')
+       plt.show()
+       df.boxplot(column='kolom')
+       plt.title('judul')
+       plt.ylabel('label')
+       plt.show()
 ### Distribusi Variabel Kategorikal 
-`df['kolom'].value_counts().plot(kind='bar')`
-
-`plt.title('judul')`
-
-`plt.xlabel('label')`
-
-`plt.ylabel('Frekuensi')`
-
-`plt.show()``
-
-`sns.countplot(x='income', data=df)`
-
-`plt.title('Jumlah Data Berdasarkan Income')`
-
-`plt.show()`
+       df['kolom'].value_counts().plot(kind='bar')
+       plt.title('judul')
+       plt.xlabel('label')
+       plt.ylabel('Frekuensi')
+       plt.show()
+       sns.countplot(x='income', data=df)
+       plt.title('Jumlah Data Berdasarkan Income')
+       plt.show()
 ### Korelasi Antar Variabel Numerik
-`correlation = df.corr()``
-
-``sns.heatmap(correlation, annot=True, cmap='kolom')``
-
-``plt.title('judul')``
-
-``plt.show()``
+       correlation = df.corr()
+       sns.heatmap(correlation, annot=True, cmap='kolom')
+       plt.title('judul')
+       plt.show()
 
 ## 5. Feature Engineering
 terdapat beberapa proses seperti : 
@@ -114,13 +86,11 @@ terdapat beberapa proses seperti :
 
 code normalisasi data
 
-`scaler = MinMaxScaler()`
-
-`df_normalized =pd.DataFrame(scaler.fit_transform(df[['kolom', 'kolom']]), columns=['kolom', 'kolom'])`
-
-ganti 'kolom' dengan kolom yang di normalisasi 
-
-`print(df_normalized)`
+       scaler = MinMaxScaler()
+       df_normalized =pd.DataFrame(scaler.fit_transform(df[['kolom', 'kolom']]), 
+       columns=['kolom', 'kolom'])
+       # ganti 'kolom' dengan kolom yang di normalisasi 
+       print(df_normalized)
 
 2. Standarisasi data
 di feature engineer ini ada beberapa proses sebagai contoh menornalisasikan data
@@ -129,21 +99,16 @@ Data yang dinormalisasi membantu dalam meningkatkan performa algoritma pembelaja
 
 contoh standarisasi 
 
-`scaler = StandardScaler()``
+       scaler = StandardScaler()
+       # Melakukan standarisasi pada kolom yang diinginkan
+       # Ganti 'A', 'B', 'C' dengan nama kolom yang ingin distandarisasi
+       df_standardized = pd.DataFrame(scaler.fit_transform(df[['kolom', 'kolom']]), 
+       columns=['kolom', 'kolom'])
+       print("Data Asli:")
+       print(df)
+       print("\nData Setelah Distandarisasi (Z-score):")
+       print(df_standardized)
 
-``# Melakukan standarisasi pada kolom yang diinginkan``
-
-``# Ganti 'A', 'B', 'C' dengan nama kolom yang ingin distandarisasi``
-
-``df_standardized = pd.DataFrame(scaler.fit_transform(df[['kolom', 'kolom']]), columns=['kolom', 'kolom'])``
-
-``print("Data Asli:")``
-
-``print(df)``
-
-``print("\nData Setelah Distandarisasi (Z-score):")``
-
-``print(df_standardized)``
 ## 6. Insight dan Interpretasi
 Insight dan interpretasi dalam konteks analisis data menjelaskan temuan kunci yang diperoleh dari data, serta memberikan pemahaman yang lebih mendalam mengenai pola, tren, dan hubungan yang ada. Berikut adalah beberapa poin penting yang bisa dijelaskan:
 
