@@ -114,16 +114,13 @@ terdapat beberapa proses seperti :
 
 code normalisasi data
 
-contoh normalisasi data
-
 `scaler = MinMaxScaler()`
 
 `df_normalized = pd.DataFrame(scaler.fit_transform(df), columns=df.columns)`
 
 `print(df_normalized)`
 
-
-2. Normalisasi dan Standarisasi
+2. Standarisasi data
 di feature engineer ini ada beberapa proses sebagai contoh menornalisasikan data
 Min-Max Scaling: Mengubah nilai dalam dataset agar berada dalam rentang [0, 1].
 Data yang dinormalisasi membantu dalam meningkatkan performa algoritma pembelajaran mesin.
