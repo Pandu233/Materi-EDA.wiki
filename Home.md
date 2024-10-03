@@ -108,6 +108,44 @@ contoh :
 
 ``plt.show()``
 
-## 4. Pemeriksaan Korelasi 
 ## 5. Feature Engineering
+terdapat beberapa proses seperti : 
+1. Pengisian Nilai Hilang (Missing Value Imputation)
+2. Normalisasi dan Standarisasi
+di feature engineer ini ada beberapa proses sebagai contoh menornalisasikan data
+Min-Max Scaling: Mengubah nilai dalam dataset agar berada dalam rentang [0, 1].
+Data yang dinormalisasi membantu dalam meningkatkan performa algoritma pembelajaran mesin.
+
+contoh normalisasi data
+
+`scaler = MinMaxScaler()`
+
+`df2_normalized = pd.DataFrame(scaler.fit_transform(df2), columns=df2.columns)`
+
+`print(df2_normalized)`
+
+contoh standarisasi 
+
+`scaler = StandardScaler()``
+
+``# Melakukan standarisasi pada kolom yang diinginkan``
+
+``# Ganti 'A', 'B', 'C' dengan nama kolom yang ingin distandarisasi``
+
+``df2_standardized = pd.DataFrame(scaler.fit_transform(df2), columns=df2.columns)``
+
+``print("Data Asli:")``
+
+``print(df2)``
+
+``print("\nData Setelah Distandarisasi (Z-score):")``
+
+``print(df2_standardized)``
 ## 6. Insight dan Interpretasi
+Insight dan interpretasi dalam konteks analisis data menjelaskan temuan kunci yang diperoleh dari data, serta memberikan pemahaman yang lebih mendalam mengenai pola, tren, dan hubungan yang ada. Berikut adalah beberapa poin penting yang bisa dijelaskan:
+
+1. Analisis Pola Tren
+2. Hubungan Antar Variabel
+3. Identifikasi Ketimpangan
+4. Pengambilan Keputusan yang Berdasarkan Data
+5. Arah Untuk Penelitian selanjutnya
